@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f9fbfd">
+  <meta name="description" content="Google Workspace 環境でローカルの CSV / TSV をゼロ落ち・文字化けなしで直接編集・上書き保存できるブラウザ完結型エディタ。Provided by 4U Inc.">
+  <meta property="og:title" content="CommaSheets">
+  <meta property="og:description" content="Chromebook・PCのブラウザだけでCSV / TSVを文字化け・ゼロ落ちなく高速編集＆校正チェック。サーバー送信一切なし。">
+  <meta property="og:type" content="website">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>CommaSheets</title>
 
@@ -314,6 +318,7 @@
       #floatingDropdownMenu,
       #commandPaletteModal,
       #rawCsvModal,
+      #helpGuideModal,
       #appDialogModal,
       #toastBanner {
         display: none !important;
@@ -793,15 +798,46 @@
     </aside>
   </div>
 
-  <!-- 5. 下部スリムステータスバー（シートタブなし） -->
-  <footer class="h-[28px] bg-[#f9fbfd] border-t border-[#e1e3e1] px-3 flex items-center justify-between shrink-0 text-[11px] text-[#5f6368]">
-    <div class="flex items-center gap-2 min-w-0">
-      <span id="statusDataBounds">データなし</span>
+  <!-- 5. 下部スリムステータスバー（Re:Docx と統一した 4U Inc. サポート・YouTube導線付き） -->
+  <footer class="h-[28px] bg-white border-t border-[#e1e3e1] px-3.5 flex items-center justify-between shrink-0 text-[11px] text-[#444746]">
+    <div class="flex items-center gap-3 min-w-0 truncate">
+      <span id="statusDataBounds" class="font-medium text-[#1f1f1f]">データなし</span>
+      <span class="hidden sm:inline-flex items-center gap-1 text-[10.5px] text-[#137333] font-medium" title="開いたCSVデータは端末内のブラウザメモリのみで処理され、外部サーバーへは一切送信されません">
+        <span class="material-symbols-outlined text-[13px]">shield_lock</span>
+        <span>端末内完結（外部送信なし）</span>
+      </span>
     </div>
 
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-2.5 shrink-0">
       <span id="selectionStatsLabel" class="font-medium text-[#0b57d0] bg-[#edf2fa] px-2.5 py-0.5 rounded-full hidden"></span>
-      <span id="statusGridMeta">UTF-8 (BOM) | CSV (,) | CRLF</span>
+      <span id="statusGridMeta" class="font-mono text-[10.5px] text-[#444746]">UTF-8 (BOM) | CSV (,) | CRLF</span>
+      <span class="h-3 w-px bg-[#dadce0]"></span>
+      <a
+        href="https://www.youtube.com/@google-school"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden md:inline-flex items-center gap-0.5 text-[10.5px] text-[#5f6368] hover:text-[#0b57d0] transition whitespace-nowrap"
+        title="YouTubeチャンネル（Google Workspace 活用解説）"
+      >
+        <span class="material-symbols-outlined text-[13px]">smart_display</span>
+        <span>YouTube</span>
+      </a>
+      <a
+        href="https://corp-4u.com/contact/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex items-center gap-0.5 text-[10.5px] text-[#5f6368] hover:text-[#0b57d0] transition whitespace-nowrap"
+        title="GWS移行支援・庁内クローズド設置・カスタマイズのご相談"
+      >
+        <span>お問い合わせ</span>
+      </a>
+      <a
+        href="https://corp-4u.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[10.5px] text-[#444746] hover:text-[#0b57d0] hover:underline font-medium transition whitespace-nowrap"
+        title="株式会社4U (4U Inc.)"
+      >© 4U Inc.</a>
     </div>
   </footer>
 
@@ -861,6 +897,99 @@
             <span class="material-symbols-outlined icon-sm">check</span>
             <span>グリッドに反映</span>
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CommaSheets ヘルプ・使い方ガイド ＆ ゼロ通信セキュリティ・法人/庁内導入案内モーダル -->
+  <div id="helpGuideModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-[#e1e3e1] w-full max-w-2xl p-6 space-y-4 max-h-[88vh] overflow-y-auto text-xs">
+      <div class="flex items-center justify-between border-b border-[#e1e3e1] pb-3">
+        <h2 class="inline-flex items-center gap-2 font-semibold text-base text-[#1f1f1f]">
+          <span class="material-symbols-outlined text-[#0f9d58]">help</span>
+          <span>CommaSheets ヘルプ・使い方ガイド</span>
+        </h2>
+        <button type="button" id="closeHelpGuideTopBtn" class="w-8 h-8 rounded-full hover:bg-[#f1f3f4] text-[#444746] flex items-center justify-center transition cursor-pointer">
+          <span class="material-symbols-outlined icon-md">close</span>
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-[#f8fafd] border border-[#e1e3e1] space-y-1.5">
+          <div class="font-bold text-[#0b57d0] flex items-center gap-1.5">
+            <span class="material-symbols-outlined icon-sm">save</span>
+            <span>1. 先頭ゼロ落ち防止 ＆ 直接上書き保存</span>
+          </div>
+          <p class="text-[#444746]">すべてのセルを純粋な文字列として保持するため、電話番号・郵便番号・社員コード等の<b>先頭の「0」消失や勝手な日付変換は一切起きません</b>。開いたファイルは <code>Ctrl+S</code> で直接上書き保存できます。</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#f8fafd] border border-[#e1e3e1] space-y-1.5">
+          <div class="font-bold text-[#0b57d0] flex items-center gap-1.5">
+            <span class="material-symbols-outlined icon-sm">translate</span>
+            <span>2. 文字コード自動判別 ＆ Excel互換出力</span>
+          </div>
+          <p class="text-[#444746]">読み込み時に <code>Shift_JIS</code> と <code>UTF-8</code> を自動判別して文字化けを防止。保存時はExcelで文字化けしない <code>UTF-8 (BOM付)</code>・開発標準 <code>UTF-8</code>・<code>TSV</code>・改行コードを自在に選べます。</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#f8fafd] border border-[#e1e3e1] space-y-1.5">
+          <div class="font-bold text-[#0b57d0] flex items-center gap-1.5">
+            <span class="material-symbols-outlined icon-sm">fact_check</span>
+            <span>3. CSV校正アシスタント ＆ 一括クレンジング</span>
+          </div>
+          <p class="text-[#444746]">右上のボタン（<code>Ctrl+Shift+K</code>）から右サイドパネルを開くと、必須列の入力漏れ・歯抜け空欄・IDやメール重複・前後スペース・文字化けを自動検出し、クリックで該当セルへ即ジャンプできます。</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac] space-y-1.5">
+          <div class="font-bold text-[#137333] flex items-center gap-1.5">
+            <span class="material-symbols-outlined icon-sm">verified_user</span>
+            <span>4. 外部送信ゼロ・完全ローカル完結</span>
+          </div>
+          <p class="text-[#14532d]">開いたCSV・個人情報・アカウント一覧データはすべてお使いの端末（ブラウザメモリ）内でのみ処理され、外部サーバーやAIへの通信は一切行われません。庁内・機密データも安全に編集できます。</p>
+        </div>
+      </div>
+
+      <!-- 法人・自治体向けエンタープライズ案内 ＆ GWS学習・相談リンク -->
+      <div id="helpEnterpriseCard" class="p-4 rounded-2xl bg-[#f8fafd] border border-[#dadce0] space-y-2.5 leading-relaxed transition">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="font-bold text-[#1f1f1f] flex items-center gap-1.5">
+            <span class="material-symbols-outlined icon-sm text-[#0b57d0]">domain</span>
+            <span>法人・自治体様向け 庁内クローズド設置・GWS移行支援のご案内</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#e8f0fe] text-[#0b57d0] text-[10.5px] font-semibold">Web公開版は永久無料</span>
+        </div>
+        <p class="text-[#444746] text-[11.5px]">
+          本Web公開版は登録不要・無償でどなたでもご利用いただけます。インターネットから隔離された<b>LGWAN環境や社内イントラネット内への専用ホスティングパッケージ提供</b>、基幹システム・人事給与・Google管理コンソール等の<b>独自CSV仕様に合わせた専用バリデーション（校正ルール）組み込み構築</b>、および <b>Google Workspace 導入・研修支援</b>については個別にご相談を承っております。
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <a
+            href="https://corp-4u.com/contact/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#e8f0fe] text-[#0b57d0] border border-[#0b57d0]/40 font-semibold text-[11.5px] transition"
+          >
+            <span class="material-symbols-outlined text-[15px]">mail</span>
+            <span>導入・カスタマイズ・GWS支援のご相談</span>
+            <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@google-school"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#f1f3f4] text-[#444746] border border-[#c4c7c5] font-medium text-[11.5px] transition"
+          >
+            <span class="material-symbols-outlined text-[15px] text-[#dc2626]">smart_display</span>
+            <span>YouTube（Google Workspace 活用解説）</span>
+            <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e1e3e1]">
+        <span class="text-[11px] text-[#5f6368]">CommaSheets — Pure CSV/TSV Web Editor | Provided by 4U Inc.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="helpOpenShortcutsBtn" class="px-3.5 py-1.5 rounded-full bg-[#edf2fa] hover:bg-[#d3e3fd] text-[#041e49] font-semibold transition cursor-pointer">ショートカット一覧を見る</button>
+          <button type="button" id="closeHelpGuideBottomBtn" class="px-4 py-1.5 rounded-full bg-[#1a73e8] hover:bg-[#1557b0] text-white font-semibold transition cursor-pointer">閉じる</button>
         </div>
       </div>
     </div>
@@ -2695,9 +2824,15 @@
             { icon: 'shield', label: `数式インジェクション保護 (${this.escapeFormulasOnSave ? 'ON' : 'OFF'})`, shortcut: '', action: () => this.toggleFormulaSanitization() }
           ],
           help: [
-            { icon: 'search', label: '機能を検索 (コマンドパレット)', shortcut: 'Alt+/', action: () => this.openCommandPalette() },
-            { icon: 'keyboard', label: 'キーボードショートカット一覧', shortcut: '', action: () => this.showShortcutsDialog() },
-            { icon: 'verified_user', label: 'CommaSheets について', shortcut: '', action: () => this.showAboutDialog() }
+            { icon: 'search', label: 'メニューを検索 (コマンドパレット)', shortcut: 'Alt+/', action: () => this.openCommandPalette() },
+            { icon: 'help', label: 'CommaSheets ヘルプ・使い方ガイド', shortcut: '', action: () => this.openHelpGuideModal('guide') },
+            { icon: 'keyboard', label: 'キーボード ショートカット', shortcut: 'Ctrl+/', action: () => this.showShortcutsDialog() },
+            { divider: true },
+            { icon: 'fact_check', label: 'CSV校正チェックを実行', shortcut: 'Ctrl+Shift+K', action: () => this.toggleProofreadPanel(true) },
+            { icon: 'verified_user', label: 'プライバシー保護・法人/庁内導入', shortcut: '', action: () => this.openHelpGuideModal('privacy') },
+            { divider: true },
+            { icon: 'smart_display', label: 'GWS活用動画（YouTube）', href: 'https://www.youtube.com/@google-school', external: true },
+            { icon: 'mail', label: 'GWS導入・庁内設置のご相談', href: 'https://corp-4u.com/contact/', external: true }
           ]
         };
       }
@@ -2713,9 +2848,14 @@
             frag.appendChild(div);
             return;
           }
-          const row = document.createElement('div');
-          row.className = 'dropdown-menu-item';
+          const row = item.href ? document.createElement('a') : document.createElement('div');
+          row.className = 'dropdown-menu-item no-underline';
           row.dataset.menuIdx = String(idx);
+          if (item.href) {
+            row.href = item.href;
+            row.target = '_blank';
+            row.rel = 'noopener noreferrer';
+          }
 
           const leftWrap = document.createElement('div');
           leftWrap.className = 'flex items-center gap-2.5';
@@ -2731,7 +2871,12 @@
           leftWrap.appendChild(labelSpan);
           row.appendChild(leftWrap);
 
-          if (item.shortcut) {
+          if (item.external) {
+            const extSpan = document.createElement('span');
+            extSpan.className = 'material-symbols-outlined text-[14px] text-[#5f6368] ml-auto';
+            extSpan.textContent = 'open_in_new';
+            row.appendChild(extSpan);
+          } else if (item.shortcut) {
             const scSpan = document.createElement('span');
             scSpan.className = 'dropdown-shortcut';
             scSpan.textContent = item.shortcut;
@@ -2742,8 +2887,8 @@
 
         this.floatingMenu.replaceChildren(frag);
         this.floatingMenu.classList.remove('hidden');
-        const clampedX = Math.min(x, window.innerWidth - 265);
-        const clampedY = Math.min(y, window.innerHeight - 310);
+        const clampedX = Math.min(x, window.innerWidth - 280);
+        const clampedY = Math.min(y, window.innerHeight - 340);
         this.floatingMenu.style.left = `${Math.max(6, clampedX)}px`;
         this.floatingMenu.style.top = `${Math.max(6, clampedY)}px`;
       }
@@ -3538,7 +3683,12 @@
             left.appendChild(lb);
             row.appendChild(left);
 
-            if (cmd.shortcut) {
+            if (cmd.external) {
+              const ext = document.createElement('span');
+              ext.className = 'material-symbols-outlined text-[14px] text-[#5f6368] ml-auto';
+              ext.textContent = 'open_in_new';
+              row.appendChild(ext);
+            } else if (cmd.shortcut) {
               const sc = document.createElement('span');
               sc.className = 'dropdown-shortcut';
               sc.textContent = cmd.shortcut;
@@ -3601,6 +3751,7 @@
           ['検索と置換を開く', 'Ctrl + F / Ctrl + H'],
           ['CSV校正パネルを開閉', 'Ctrl + Shift + K'],
           ['メニュー検索', 'Alt + /'],
+          ['ショートカット一覧を表示', 'Ctrl + /'],
           ['セル編集 / 確定 / キャンセル', 'Enter (F2) / Esc']
         ];
         const wrap = document.createElement('div');
@@ -3625,22 +3776,29 @@
         });
       }
 
-      showAboutDialog() {
-        const wrap = document.createElement('div');
-        wrap.className = 'space-y-2 text-xs';
-        const p1 = document.createElement('p');
-        p1.textContent = 'Googleスプレッドシートの軽快な操作感を踏襲し、CSV / TSVデータ編集に純粋特化したChromebook対応PWAエディタです。';
-        const p2 = document.createElement('p');
-        p2.className = 'text-[#5f6368]';
-        p2.textContent = '外部サーバーへデータを一切送信せず、すべてのファイル解析・編集・保存がブラウザ内（オフライン対応）でセキュアに完結します。';
-        wrap.appendChild(p1);
-        wrap.appendChild(p2);
+      openHelpGuideModal(section = 'guide') {
+        const modal = document.getElementById('helpGuideModal');
+        const enterpriseCard = document.getElementById('helpEnterpriseCard');
+        if (!modal) return;
+        modal.classList.remove('hidden');
 
-        this.openDialog({
-          title: 'CommaSheets (カンマシート)',
-          bodyNodes: wrap,
-          showCancel: false
-        });
+        if (enterpriseCard) {
+          if (section === 'privacy') {
+            enterpriseCard.classList.add('ring-2', 'ring-[#0b57d0]');
+            setTimeout(() => enterpriseCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
+          } else {
+            enterpriseCard.classList.remove('ring-2', 'ring-[#0b57d0]');
+          }
+        }
+      }
+
+      closeHelpGuideModal() {
+        const modal = document.getElementById('helpGuideModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      showAboutDialog() {
+        this.openHelpGuideModal('about');
       }
 
       showToast(message) {
@@ -3787,7 +3945,10 @@
           } else if (e.key === 'Enter' && this.filteredCommands.length > 0) {
             const first = this.filteredCommands[0];
             document.getElementById('commandPaletteModal').classList.add('hidden');
-            if (first && typeof first.action === 'function') first.action();
+            if (first) {
+              if (first.href) window.open(first.href, '_blank', 'noopener,noreferrer');
+              else if (typeof first.action === 'function') first.action();
+            }
           }
         });
         document.getElementById('commandListContainer').addEventListener('click', (e) => {
@@ -3795,10 +3956,23 @@
           if (!itemEl) return;
           const cmd = this.filteredCommands[Number(itemEl.dataset.cmdIdx)];
           document.getElementById('commandPaletteModal').classList.add('hidden');
-          if (cmd && typeof cmd.action === 'function') cmd.action();
+          if (cmd) {
+            if (cmd.href) window.open(cmd.href, '_blank', 'noopener,noreferrer');
+            else if (typeof cmd.action === 'function') cmd.action();
+          }
         });
         document.getElementById('commandPaletteModal').addEventListener('click', (e) => {
           if (e.target.id === 'commandPaletteModal') e.currentTarget.classList.add('hidden');
+        });
+
+        document.getElementById('closeHelpGuideTopBtn').addEventListener('click', () => this.closeHelpGuideModal());
+        document.getElementById('closeHelpGuideBottomBtn').addEventListener('click', () => this.closeHelpGuideModal());
+        document.getElementById('helpOpenShortcutsBtn').addEventListener('click', () => {
+          this.closeHelpGuideModal();
+          this.showShortcutsDialog();
+        });
+        document.getElementById('helpGuideModal').addEventListener('click', (e) => {
+          if (e.target.id === 'helpGuideModal') this.closeHelpGuideModal();
         });
 
         document.getElementById('closeRawModalBtn').addEventListener('click', () => {
@@ -4113,6 +4287,11 @@
           if (ctrl && e.shiftKey && keyLow === 'k') {
             e.preventDefault();
             this.toggleProofreadPanel();
+            return;
+          }
+          if (ctrl && e.key === '/') {
+            e.preventDefault();
+            this.showShortcutsDialog();
             return;
           }
           if (e.altKey && e.key === '/') {
